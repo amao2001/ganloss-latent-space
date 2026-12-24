@@ -1,0 +1,463 @@
+{
+  "id": "02_identity_swap_rerender",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        1.7763568394002505e-14,
+        -29.814391876220697
+      ],
+      "size": [
+        320,
+        650
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load video (short clip)",
+      "widgets_values": [
+        "AnimateDiff_00001_p85-audio_hicih_1792332776.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "AnimateDiff_00001_p85-audio_hicih_1792332776.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "GetVideoComponents",
+      "pos": [
+        0,
+        440
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetVideoComponents",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            3,
+            6
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "MFM_GNMExtractVideo",
+      "pos": [
+        380,
+        0
+      ],
+      "size": [
+        360,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MFM_GNMExtractVideo",
+        "cnr_id": "comfyui-mfm"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 3
+        },
+        {
+          "name": "render_options",
+          "shape": 7,
+          "type": "MFM_RENDER_OPTS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh_only",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mesh_overlay",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "mfm_params",
+          "type": "MFM_PARAMS",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        24,
+        "mesh_only",
+        0.8,
+        42,
+        150,
+        200,
+        768,
+        true,
+        false,
+        "balanced",
+        1,
+        1
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "render_mode": "mesh_only",
+        "prior_std": 0.8,
+        "prior_seed": 42,
+        "cal_steps": 150,
+        "temp_steps": 200,
+        "max_width": 768,
+        "fast_landmarks": true,
+        "keep_models_loaded": false,
+        "tracking": "balanced",
+        "expression_freedom": 1,
+        "temporal_smoothing": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "MFM_GNMIdentitySwap",
+      "pos": [
+        800,
+        0
+      ],
+      "size": [
+        340,
+        220
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MFM_GNMIdentitySwap",
+        "cnr_id": "comfyui-mfm"
+      },
+      "inputs": [
+        {
+          "name": "mfm_params",
+          "type": "MFM_PARAMS",
+          "link": 4
+        },
+        {
+          "name": "donor_params",
+          "shape": 7,
+          "type": "MFM_PARAMS",
+          "link": null
+        },
+        {
+          "name": "render_options",
+          "shape": 7,
+          "type": "MFM_RENDER_OPTS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh_only",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "clean_prior",
+        0.8,
+        42,
+        1.4,
+        false
+      ],
+      "widgets_values_named": {
+        "identity_mode": "clean_prior",
+        "prior_std": 0.8,
+        "prior_seed": 42,
+        "expression_scale": 1.4,
+        "keep_models_loaded": false
+      }
+    },
+    {
+      "id": 5,
+      "type": "CreateVideo",
+      "pos": [
+        1180,
+        0
+      ],
+      "size": [
+        300,
+        174
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 6
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [
+        1510,
+        0
+      ],
+      "size": [
+        380,
+        782
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "MFM/identity_swap",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "MFM/identity_swap",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        -20.00000000000002,
+        680
+      ],
+      "size": [
+        340,
+        260
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use",
+      "widgets_values": [
+        "## 2. Same motion, another head shape\n\n**MFM GNM v4 Identity Swap / Re-Render** re-renders the extracted motion without fitting again.\n- `identity_mode`: `clean_prior` (a neutral random head; change `prior_seed`), `donor` (connect `donor_params` from another Extract or from Bake Texture) or `original`.\n- `expression_scale` exaggerates or calms the expressions."
+      ],
+      "widgets_values_named": {
+        "text": "## 2. Same motion, another head shape\n\n**MFM GNM v4 Identity Swap / Re-Render** re-renders the extracted motion without fitting again.\n- `identity_mode`: `clean_prior` (a neutral random head; change `prior_seed`), `donor` (connect `donor_params` from another Extract or from Bake Texture) or `original`.\n- `expression_scale` exaggerates or calms the expressions."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      2,
+      4,
+      0,
+      "MFM_PARAMS"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      2,
+      3,
+      1,
+      "FLOAT"
+    ],
+    [
+      6,
+      2,
+      2,
+      5,
+      1,
+      "FLOAT"
+    ],
+    [
+      7,
+      5,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.46650738020973337,
+      "offset": [
+        491.8264420999787,
+        644.4805791228945
+      ]
+    },
+    "frontendVersion": "1.61.17",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}

@@ -1,0 +1,605 @@
+{
+  "id": "01_extract_face_mesh",
+  "revision": 0,
+  "last_node_id": 9,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        -472.15874132674116,
+        -90.46536893615729
+      ],
+      "size": [
+        424,
+        837.1999999999999
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load video (short clip)",
+      "widgets_values": [
+        "AnimateDiff_00001_p85-audio_hicih_1792332776.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "AnimateDiff_00001_p85-audio_hicih_1792332776.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "GetVideoComponents",
+      "pos": [
+        28,
+        68
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetVideoComponents",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            3,
+            6,
+            9
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "MFM_GNMMeshOptions",
+      "pos": [
+        8,
+        259.53463106384277
+      ],
+      "size": [
+        340,
+        300
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MFM_GNMMeshOptions",
+        "cnr_id": "comfyui-mfm"
+      },
+      "inputs": [
+        {
+          "name": "texture",
+          "shape": 7,
+          "type": "MFM_TEXTURE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "render_options",
+          "type": "MFM_RENDER_OPTS",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        "head",
+        true,
+        false,
+        true,
+        true,
+        "silky_blue",
+        true,
+        3,
+        "gpu"
+      ],
+      "widgets_values_named": {
+        "head_cut": "head",
+        "show_eyes": true,
+        "show_eye_shells": false,
+        "show_mouth_interior": true,
+        "show_ears": true,
+        "color_mode": "silky_blue",
+        "shadows": true,
+        "supersample": 3,
+        "renderer": "gpu"
+      }
+    },
+    {
+      "id": 4,
+      "type": "MFM_GNMExtractVideo",
+      "pos": [
+        381.8640843795935,
+        68
+      ],
+      "size": [
+        360,
+        380
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MFM_GNMExtractVideo",
+        "cnr_id": "comfyui-mfm"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 3
+        },
+        {
+          "name": "render_options",
+          "shape": 7,
+          "type": "MFM_RENDER_OPTS",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh_only",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "mesh_overlay",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "mfm_params",
+          "type": "MFM_PARAMS",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        24,
+        "mesh_only",
+        0.8,
+        42,
+        150,
+        200,
+        768,
+        true,
+        false,
+        "balanced",
+        1,
+        1
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "render_mode": "mesh_only",
+        "prior_std": 0.8,
+        "prior_seed": 42,
+        "cal_steps": 150,
+        "temp_steps": 200,
+        "max_width": 768,
+        "fast_landmarks": true,
+        "keep_models_loaded": false,
+        "tracking": "balanced",
+        "expression_freedom": 1,
+        "temporal_smoothing": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "CreateVideo",
+      "pos": [
+        800,
+        0
+      ],
+      "size": [
+        300,
+        174
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 6
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [
+        1226.044924255371,
+        -372.3603857972835
+      ],
+      "size": [
+        380,
+        782
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "MFM/mesh_only",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "MFM/mesh_only",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 7,
+      "type": "CreateVideo",
+      "pos": [
+        833.9545043174822,
+        322.53463106384277
+      ],
+      "size": [
+        300,
+        174
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 9
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 8,
+      "type": "SaveVideo",
+      "pos": [
+        1226.044924255371,
+        472.34256893615725
+      ],
+      "size": [
+        380,
+        782
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "MFM/mesh_overlay",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "MFM/mesh_overlay",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        -430.15874132674116,
+        624.2000122070314
+      ],
+      "size": [
+        340,
+        300
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use",
+      "widgets_values": [
+        "## 1. Extract a 3D face mesh from a video\n\n- **Load video**: a short clip with one visible face.\n- **MFM GNM v4 Extract** tracks the face, fits the GNM v4 head and renders it: `mesh_only` (black background), `mesh_overlay` (over the video) and `mfm_params` (the fitted parameters, used by the other MFM nodes).\n- **Mesh Options** (optional) picks what is drawn: head cut, eyes, mouth interior, ears, color mode, shadows.\n- `max_width` sets the working size; `expression_freedom` > 1 follows big grimaces; `temporal_smoothing` < 1 keeps fast moves."
+      ],
+      "widgets_values_named": {
+        "text": "## 1. Extract a 3D face mesh from a video\n\n- **Load video**: a short clip with one visible face.\n- **MFM GNM v4 Extract** tracks the face, fits the GNM v4 head and renders it: `mesh_only` (black background), `mesh_overlay` (over the video) and `mfm_params` (the fitted parameters, used by the other MFM nodes).\n- **Mesh Options** (optional) picks what is drawn: head cut, eyes, mouth interior, ears, color mode, shadows.\n- `max_width` sets the working size; `expression_freedom` > 1 follows big grimaces; `temporal_smoothing` < 1 keeps fast moves."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      4,
+      1,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      2,
+      "MFM_RENDER_OPTS"
+    ],
+    [
+      3,
+      2,
+      2,
+      4,
+      1,
+      "FLOAT"
+    ],
+    [
+      6,
+      2,
+      2,
+      5,
+      1,
+      "FLOAT"
+    ],
+    [
+      10,
+      2,
+      1,
+      7,
+      2,
+      "AUDIO"
+    ],
+    [
+      9,
+      2,
+      2,
+      7,
+      1,
+      "FLOAT"
+    ],
+    [
+      7,
+      5,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ],
+    [
+      11,
+      7,
+      0,
+      8,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.3186308177103568,
+      "offset": [
+        1445.9709260485547,
+        699.8084660007997
+      ]
+    },
+    "frontendVersion": "1.61.17",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}
