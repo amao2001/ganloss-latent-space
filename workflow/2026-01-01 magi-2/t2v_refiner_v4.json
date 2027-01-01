@@ -1,0 +1,804 @@
+{
+  "id": "46656ab9-1758-4711-b24d-4ec6e0a4afb7",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 13,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MAGI2LoadModel",
+      "pos": [
+        490,
+        60
+      ],
+      "size": [
+        360,
+        350
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2LoadModel"
+      },
+      "widgets_values": [
+        "qtip_2bit_sharded",
+        0,
+        "Auto (Detect GPU)",
+        0,
+        64,
+        1024,
+        true,
+        true,
+        true,
+        "",
+        "Auto",
+        "Auto",
+        false
+      ],
+      "widgets_values_named": {
+        "model": "qtip_2bit_sharded",
+        "ram_gb": 0,
+        "vram_preset": "Auto (Detect GPU)",
+        "vram_cache_gb": 0,
+        "experts_per_batch": 64,
+        "token_chunk": 1024,
+        "prefetch": true,
+        "fast_grouped_mm": true,
+        "direct_io": true,
+        "model_path_override": "",
+        "progressive_experts_dir": "Auto",
+        "progressive_bpw": "Auto",
+        "keep_in_ram": false
+      }
+    },
+    {
+      "id": 2,
+      "type": "MAGI2W4A8TextEncode",
+      "pos": [
+        900,
+        60
+      ],
+      "size": [
+        400,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "MAGI2_REF_SPEC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cond",
+          "type": "MAGI2_COND",
+          "slot_index": 0,
+          "links": [
+            2,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8TextEncode"
+      },
+      "widgets_values": [
+        "auto",
+        "An intimate cinematic close-up of an incredibly beautiful 24-year-old East Asian woman secretly eating a delicious strawberry cream cake in a cozy sunlit kitchen.\n\nShe has a delicate oval face, large expressive dark brown eyes, long natural eyelashes, soft pink lips, naturally flushed cheeks, luminous realistic skin with fine pores, and slightly messy long dark brown hair. She wears a soft ivory knitted sweater. Her appearance is fresh, charming, playful and effortlessly beautiful.\n\nHer face fills most of the frame, with a small silver dessert fork and a slice of strawberry shortcake visible in the lower foreground. Soft golden afternoon sunlight streams through a nearby window, gently illuminating her face. The background is softly blurred with warm creamy bokeh.\n\n0–1.5 seconds: She secretly glances to the left and then to the right, making sure nobody is watching. A mischievous little smile appears on her lips as she raises a small forkful of fluffy strawberry cream cake.\n\n1.5–3 seconds: She quickly takes a bite of the cake and gently pulls the fork away. A tiny dab of white whipped cream remains on the corner of her lips. She closes her eyes briefly in pure delight, her cheeks slightly puffed as she enjoys the delicious cake.\n\n3–4 seconds: Suddenly, she notices the camera. Her eyes open wide in surprise, her eyebrows lift slightly, and she freezes mid-chew with adorably puffed cheeks. She stares directly into the camera, realizing she has been caught.\n\n4–5 seconds: Her surprised expression slowly transforms into an embarrassed, guilty yet irresistibly cute smile. She slightly tilts her head, maintaining direct eye contact, with the tiny spot of whipped cream still on her lips.\n\nA subtle slow camera push-in emphasizes her changing facial expressions. One continuous shot, realistic micro-expressions, natural blinking, believable chewing motion, consistent facial identity, realistic fork interaction, physically accurate soft cream texture.\n\nPhotorealistic live-action cinematography, 85mm portrait lens, shallow depth of field, soft diffused lighting, warm pastel color grading, beautiful catchlights in her eyes, highly detailed natural skin texture, charming romantic comedy atmosphere.\n\nAudio: Quiet kitchen ambience, a delicate metallic clink of the dessert fork, subtle natural eating sounds, a tiny surprised gasp followed by a soft embarrassed giggle. No dialogue, no background music.",
+        ""
+      ],
+      "widgets_values_named": {
+        "text_encoder": "auto",
+        "prompt": "An intimate cinematic close-up of an incredibly beautiful 24-year-old East Asian woman secretly eating a delicious strawberry cream cake in a cozy sunlit kitchen.\n\nShe has a delicate oval face, large expressive dark brown eyes, long natural eyelashes, soft pink lips, naturally flushed cheeks, luminous realistic skin with fine pores, and slightly messy long dark brown hair. She wears a soft ivory knitted sweater. Her appearance is fresh, charming, playful and effortlessly beautiful.\n\nHer face fills most of the frame, with a small silver dessert fork and a slice of strawberry shortcake visible in the lower foreground. Soft golden afternoon sunlight streams through a nearby window, gently illuminating her face. The background is softly blurred with warm creamy bokeh.\n\n0–1.5 seconds: She secretly glances to the left and then to the right, making sure nobody is watching. A mischievous little smile appears on her lips as she raises a small forkful of fluffy strawberry cream cake.\n\n1.5–3 seconds: She quickly takes a bite of the cake and gently pulls the fork away. A tiny dab of white whipped cream remains on the corner of her lips. She closes her eyes briefly in pure delight, her cheeks slightly puffed as she enjoys the delicious cake.\n\n3–4 seconds: Suddenly, she notices the camera. Her eyes open wide in surprise, her eyebrows lift slightly, and she freezes mid-chew with adorably puffed cheeks. She stares directly into the camera, realizing she has been caught.\n\n4–5 seconds: Her surprised expression slowly transforms into an embarrassed, guilty yet irresistibly cute smile. She slightly tilts her head, maintaining direct eye contact, with the tiny spot of whipped cream still on her lips.\n\nA subtle slow camera push-in emphasizes her changing facial expressions. One continuous shot, realistic micro-expressions, natural blinking, believable chewing motion, consistent facial identity, realistic fork interaction, physically accurate soft cream texture.\n\nPhotorealistic live-action cinematography, 85mm portrait lens, shallow depth of field, soft diffused lighting, warm pastel color grading, beautiful catchlights in her eyes, highly detailed natural skin texture, charming romantic comedy atmosphere.\n\nAudio: Quiet kitchen ambience, a delicate metallic clink of the dessert fork, subtle natural eating sounds, a tiny surprised gasp followed by a soft embarrassed giggle. No dialogue, no background music.",
+        "tokenizer_dir": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "MAGI2EmptyLatent",
+      "pos": [
+        490,
+        690
+      ],
+      "size": [
+        360,
+        250
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "guide_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "MAGI2_LATENT",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2EmptyLatent"
+      },
+      "widgets_values": [
+        896,
+        512,
+        5,
+        12.5,
+        1,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "width": 896,
+        "height": 512,
+        "seconds": 5,
+        "fps": 12.5,
+        "batch_size": 1,
+        "vae_name": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "MAGI2Sampler",
+      "pos": [
+        1350,
+        60
+      ],
+      "size": [
+        420,
+        1048
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "link": 11
+        },
+        {
+          "name": "positive",
+          "type": "MAGI2_COND",
+          "link": 2
+        },
+        {
+          "name": "latent_image",
+          "type": "MAGI2_LATENT",
+          "link": 3
+        },
+        {
+          "name": "sampler",
+          "shape": 7,
+          "type": "SAMPLER",
+          "link": null
+        },
+        {
+          "name": "sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        },
+        {
+          "name": "ref_latents",
+          "shape": 7,
+          "type": "MAGI2_REF_LATENTS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Sampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        6,
+        "unipc2_bh2_logsnr",
+        "magi2_shifted",
+        "Exact",
+        true,
+        8,
+        7,
+        3,
+        "Default",
+        30,
+        0,
+        false,
+        "Flash H8",
+        "Off",
+        false,
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 6,
+        "sampler_name": "unipc2_bh2_logsnr",
+        "scheduler": "magi2_shifted",
+        "speed_mode": "Exact",
+        "live_metrics": true,
+        "top_k": 8,
+        "video_shift": 7,
+        "audio_shift": 3,
+        "attention_backend": "Default",
+        "spark_keep_percent": 30,
+        "preview_step": 0,
+        "save_resume_checkpoint": false,
+        "spark_warmup": "Flash H8",
+        "grow": "Off",
+        "show_simulations": false,
+        "magi2_monitor": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "MAGI2Decode",
+      "pos": [
+        2260,
+        60
+      ],
+      "size": [
+        320,
+        230
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Decode"
+      },
+      "widgets_values": [
+        "auto",
+        "auto",
+        -1,
+        "",
+        0
+      ],
+      "widgets_values_named": {
+        "video_decoder": "auto",
+        "audio_decoder": "auto",
+        "tile_size": -1,
+        "audio_stats_override": "",
+        "clip_index": 0
+      }
+    },
+    {
+      "id": 6,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        350
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 6
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        25,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 25,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        580
+      ],
+      "size": [
+        320,
+        330
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/MAGI-2/t2v_refiner",
+        "mp4",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MAGI-2/t2v_refiner",
+        "format": "mp4",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "MAGI2W4A8LoadLoRA",
+      "pos": [
+        490,
+        470
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8LoadLoRA"
+      },
+      "widgets_values": [
+        "magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+        1,
+        "",
+        "auto",
+        1,
+        0
+      ],
+      "widgets_values_named": {
+        "lora": "magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+        "strength": 1,
+        "lora_path_override": "",
+        "skip_layers": "auto",
+        "first_step": 1,
+        "last_step": 0
+      }
+    },
+    {
+      "id": 9,
+      "type": "MAGI2HardwareAdvisor",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        400,
+        900
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "swap",
+          "type": "MAGI2_SWAP",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "ram_gb",
+          "type": "FLOAT",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "vram_cache_gb",
+          "type": "FLOAT",
+          "slot_index": 4,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2HardwareAdvisor"
+      },
+      "widgets_values": [
+        "Fast 6 Steps (DMD2 LoRA)",
+        "Auto (Recommend Best)",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "goal": "Fast 6 Steps (DMD2 LoRA)",
+        "model_choice": "Auto (Recommend Best)",
+        "override_vram_gb": 0,
+        "override_ram_gb": 0,
+        "width": 0,
+        "height": 0,
+        "seconds": 0,
+        "fps": 0,
+        "advisor_panel": ""
+      }
+    },
+    {
+      "id": 10,
+      "type": "MAGI2Refiner",
+      "pos": [
+        1820,
+        60
+      ],
+      "size": [
+        390,
+        280
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "link": 4
+        },
+        {
+          "name": "positive",
+          "type": "MAGI2_COND",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Refiner"
+      },
+      "widgets_values": [
+        "magi2_refiner/magi2_refiner_int8_convrot.safetensors",
+        "magi2_refiner_distill_1step_lora.safetensors",
+        "Trained size (about 2.1x)",
+        0,
+        "fixed",
+        220,
+        "Plain prompt"
+      ],
+      "widgets_values_named": {
+        "refiner": "magi2_refiner/magi2_refiner_int8_convrot.safetensors",
+        "one_step_lora": "magi2_refiner_distill_1step_lora.safetensors",
+        "size": "Trained size (about 2.1x)",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "noise": 220,
+        "text": "Plain prompt"
+      }
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "pos": [
+        1820,
+        400
+      ],
+      "size": [
+        390,
+        430
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "MAGI-2 · Refiner downloads",
+      "properties": {},
+      "widgets_values": [
+        "**1. Download one Refiner** from [our Hugging Face folder](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/magi2_refiner):\n\n- [INT8](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_int8_convrot.safetensors?download=true) (7.0 GB): half the size, almost the same picture\n- [BF16](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_bf16.safetensors?download=true) (13.5 GB): the original precision\n\nSave it in `ComfyUI/models/diffusion_models/magi2_refiner/`\n\n**2. Download the one-step LoRA**, [magi2_refiner_distill_1step_lora.safetensors](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/loras/magi2_refiner_distill_1step_lora.safetensors?download=true) (1.18 GB, made by gc558). Both versions need it. Save it in `ComfyUI/models/loras/`\n\n**3. Refresh the model list** or restart ComfyUI. Select both files in the node above. Start with a 12.5 fps clip. The Refiner outputs 25 fps."
+      ],
+      "widgets_values_named": {
+        "text": "**1. Download one Refiner** from [our Hugging Face folder](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/magi2_refiner):\n\n- [INT8](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_int8_convrot.safetensors?download=true) (7.0 GB): half the size, almost the same picture\n- [BF16](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_bf16.safetensors?download=true) (13.5 GB): the original precision\n\nSave it in `ComfyUI/models/diffusion_models/magi2_refiner/`\n\n**2. Download the one-step LoRA**, [magi2_refiner_distill_1step_lora.safetensors](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/loras/magi2_refiner_distill_1step_lora.safetensors?download=true) (1.18 GB, made by gc558). Both versions need it. Save it in `ComfyUI/models/loras/`\n\n**3. Refresh the model list** or restart ComfyUI. Select both files in the node above. Start with a 12.5 fps clip. The Refiner outputs 25 fps."
+      },
+      "color": "#234",
+      "bgcolor": "#345"
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "MAGI2_COND"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      2,
+      "MAGI2_LATENT"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      1,
+      6,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      5,
+      2,
+      6,
+      2,
+      "FLOAT"
+    ],
+    [
+      10,
+      1,
+      0,
+      8,
+      0,
+      "MAGI2_MODEL"
+    ],
+    [
+      11,
+      8,
+      0,
+      4,
+      0,
+      "MAGI2_MODEL"
+    ],
+    [
+      4,
+      4,
+      0,
+      10,
+      0,
+      "MAGI2_SAMPLES"
+    ],
+    [
+      12,
+      2,
+      0,
+      10,
+      1,
+      "MAGI2_COND"
+    ],
+    [
+      13,
+      10,
+      0,
+      5,
+      0,
+      "MAGI2_SAMPLES"
+    ],
+    [
+      8,
+      6,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.424097618372485,
+      "offset": [
+        175.71676265057366,
+        297.351872188452
+      ]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

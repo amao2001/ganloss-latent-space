@@ -1,0 +1,700 @@
+{
+  "id": "be353bf2-8b99-45d4-9b45-2fba328eabcc",
+  "revision": 0,
+  "last_node_id": 9,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MAGI2LoadModel",
+      "pos": [
+        490,
+        60
+      ],
+      "size": [
+        360,
+        350
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2LoadModel"
+      },
+      "widgets_values": [
+        "qtip_2bit_sharded",
+        0,
+        "Auto (Detect GPU)",
+        0,
+        64,
+        1024,
+        true,
+        true,
+        true,
+        "",
+        "Auto",
+        "Auto",
+        false
+      ],
+      "widgets_values_named": {
+        "model": "qtip_2bit_sharded",
+        "ram_gb": 0,
+        "vram_preset": "Auto (Detect GPU)",
+        "vram_cache_gb": 0,
+        "experts_per_batch": 64,
+        "token_chunk": 1024,
+        "prefetch": true,
+        "fast_grouped_mm": true,
+        "direct_io": true,
+        "model_path_override": "",
+        "progressive_experts_dir": "Auto",
+        "progressive_bpw": "Auto",
+        "keep_in_ram": false
+      }
+    },
+    {
+      "id": 2,
+      "type": "MAGI2W4A8TextEncode",
+      "pos": [
+        900,
+        60
+      ],
+      "size": [
+        400,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "MAGI2_REF_SPEC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cond",
+          "type": "MAGI2_COND",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8TextEncode"
+      },
+      "widgets_values": [
+        "auto",
+        "An extraordinarily beautiful 25-year-old Chinese woman performing an elegant traditional Chinese classical dance beneath a luminous full moon. A breathtaking cinematic scene inspired by ancient Chinese poetry and traditional Chinese ink paintings, with photorealistic live-action cinematography.\n\nShe has an exquisite oval face, delicate porcelain skin with natural texture, graceful willow-shaped eyebrows, captivating dark almond-shaped eyes, soft rose-colored lips, and a subtle traditional red floral ornament between her eyebrows. Her long silky black hair is partially arranged in an elegant traditional updo, decorated with white jade hairpins, delicate silver tassels and tiny pearl ornaments.\n\nShe wears an exquisite flowing Hanfu in moonlight white and pale celadon blue, with delicate silver embroidery, multiple layers of translucent silk, and long graceful flowing water sleeves.\n\nShe dances inside an ancient Chinese wooden pavilion overlooking a tranquil lake. A magnificent full moon glows behind her, reflected in the shimmering water. White pear blossoms surround the pavilion. Soft mist drifts across the lake, warm golden lanterns glow in the distance, and delicate white flower petals float gently through the moonlit air.\n\n0–1.5 seconds: Medium shot. She gently raises her slender arms in a graceful curved pose, her fingertips delicately extended. Her long silk sleeves slowly rise and unfurl like flowing water. Her eyes follow the movement of her hand.\n\n1.5–3.5 seconds: She performs a single elegant, controlled pirouette. Her layered silk dress blossoms outward, and her long flowing sleeves trace beautiful circular arcs through the air. Her black hair and silver ornaments sway naturally with the momentum of her movement.\n\n3.5–5 seconds: As she completes the turn, she gracefully looks back over her shoulder toward the camera. One silk sleeve slowly falls past the edge of the frame, revealing her beautiful face. She gives a subtle, enchanting smile as a single white flower petal drifts past her cheek.\n\nThe camera smoothly orbits around her while slowly pushing in, transitioning from a medium shot to an intimate close-up of her face. One continuous cinematic shot, no cuts.\n\nEthereal silver-blue moonlight creates a beautiful rim light around her hair and translucent silk sleeves. Soft warm lantern light gently illuminates her face. Dreamy atmospheric depth, cinematic bokeh, realistic silk fabric physics, graceful body movement, delicate facial expressions, natural motion blur, 50mm anamorphic lens, refined Chinese aesthetics, poetic and romantic atmosphere, exquisite cinematic composition.\n\nAudio: A delicate original traditional Chinese guzheng melody accompanied by a soft bamboo flute, gentle silk fabric swishing synchronized with her spinning movement, subtle evening breeze and distant rippling water. No dialogue, no singing.",
+        ""
+      ],
+      "widgets_values_named": {
+        "text_encoder": "auto",
+        "prompt": "An extraordinarily beautiful 25-year-old Chinese woman performing an elegant traditional Chinese classical dance beneath a luminous full moon. A breathtaking cinematic scene inspired by ancient Chinese poetry and traditional Chinese ink paintings, with photorealistic live-action cinematography.\n\nShe has an exquisite oval face, delicate porcelain skin with natural texture, graceful willow-shaped eyebrows, captivating dark almond-shaped eyes, soft rose-colored lips, and a subtle traditional red floral ornament between her eyebrows. Her long silky black hair is partially arranged in an elegant traditional updo, decorated with white jade hairpins, delicate silver tassels and tiny pearl ornaments.\n\nShe wears an exquisite flowing Hanfu in moonlight white and pale celadon blue, with delicate silver embroidery, multiple layers of translucent silk, and long graceful flowing water sleeves.\n\nShe dances inside an ancient Chinese wooden pavilion overlooking a tranquil lake. A magnificent full moon glows behind her, reflected in the shimmering water. White pear blossoms surround the pavilion. Soft mist drifts across the lake, warm golden lanterns glow in the distance, and delicate white flower petals float gently through the moonlit air.\n\n0–1.5 seconds: Medium shot. She gently raises her slender arms in a graceful curved pose, her fingertips delicately extended. Her long silk sleeves slowly rise and unfurl like flowing water. Her eyes follow the movement of her hand.\n\n1.5–3.5 seconds: She performs a single elegant, controlled pirouette. Her layered silk dress blossoms outward, and her long flowing sleeves trace beautiful circular arcs through the air. Her black hair and silver ornaments sway naturally with the momentum of her movement.\n\n3.5–5 seconds: As she completes the turn, she gracefully looks back over her shoulder toward the camera. One silk sleeve slowly falls past the edge of the frame, revealing her beautiful face. She gives a subtle, enchanting smile as a single white flower petal drifts past her cheek.\n\nThe camera smoothly orbits around her while slowly pushing in, transitioning from a medium shot to an intimate close-up of her face. One continuous cinematic shot, no cuts.\n\nEthereal silver-blue moonlight creates a beautiful rim light around her hair and translucent silk sleeves. Soft warm lantern light gently illuminates her face. Dreamy atmospheric depth, cinematic bokeh, realistic silk fabric physics, graceful body movement, delicate facial expressions, natural motion blur, 50mm anamorphic lens, refined Chinese aesthetics, poetic and romantic atmosphere, exquisite cinematic composition.\n\nAudio: A delicate original traditional Chinese guzheng melody accompanied by a soft bamboo flute, gentle silk fabric swishing synchronized with her spinning movement, subtle evening breeze and distant rippling water. No dialogue, no singing.",
+        "tokenizer_dir": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "MAGI2EmptyLatent",
+      "pos": [
+        490,
+        690
+      ],
+      "size": [
+        360,
+        250
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "guide_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "MAGI2_LATENT",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2EmptyLatent"
+      },
+      "widgets_values": [
+        640,
+        352,
+        5,
+        12.5,
+        1,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "width": 640,
+        "height": 352,
+        "seconds": 5,
+        "fps": 12.5,
+        "batch_size": 1,
+        "vae_name": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "MAGI2Sampler",
+      "pos": [
+        1350,
+        60
+      ],
+      "size": [
+        420,
+        824
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "link": 11
+        },
+        {
+          "name": "positive",
+          "type": "MAGI2_COND",
+          "link": 2
+        },
+        {
+          "name": "latent_image",
+          "type": "MAGI2_LATENT",
+          "link": 3
+        },
+        {
+          "name": "sampler",
+          "shape": 7,
+          "type": "SAMPLER",
+          "link": null
+        },
+        {
+          "name": "sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        },
+        {
+          "name": "ref_latents",
+          "shape": 7,
+          "type": "MAGI2_REF_LATENTS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Sampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        6,
+        "unipc2_bh2_logsnr",
+        "magi2_shifted",
+        "Exact",
+        true,
+        8,
+        7,
+        3,
+        "Default",
+        30,
+        0,
+        false,
+        "Flash H8",
+        "Off",
+        false,
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 6,
+        "sampler_name": "unipc2_bh2_logsnr",
+        "scheduler": "magi2_shifted",
+        "speed_mode": "Exact",
+        "live_metrics": true,
+        "top_k": 8,
+        "video_shift": 7,
+        "audio_shift": 3,
+        "attention_backend": "Default",
+        "spark_keep_percent": 30,
+        "preview_step": 0,
+        "save_resume_checkpoint": false,
+        "spark_warmup": "Flash H8",
+        "grow": "Off",
+        "show_simulations": false,
+        "magi2_monitor": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "MAGI2Decode",
+      "pos": [
+        1820,
+        60
+      ],
+      "size": [
+        320,
+        230
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "link": 4
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Decode"
+      },
+      "widgets_values": [
+        "auto",
+        "auto",
+        -1,
+        "",
+        0
+      ],
+      "widgets_values_named": {
+        "video_decoder": "auto",
+        "audio_decoder": "auto",
+        "tile_size": -1,
+        "audio_stats_override": "",
+        "clip_index": 0
+      }
+    },
+    {
+      "id": 6,
+      "type": "CreateVideo",
+      "pos": [
+        1820,
+        350
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 6
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        12.5,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 12.5,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SaveVideo",
+      "pos": [
+        1820,
+        580
+      ],
+      "size": [
+        320,
+        330
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/MAGI-2/dmd2_6step_clean",
+        "mp4",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MAGI-2/dmd2_6step_clean",
+        "format": "mp4",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "MAGI2W4A8LoadLoRA",
+      "pos": [
+        490,
+        470
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8LoadLoRA"
+      },
+      "widgets_values": [
+        "magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+        1,
+        "",
+        "auto",
+        1,
+        0
+      ],
+      "widgets_values_named": {
+        "lora": "magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+        "strength": 1,
+        "lora_path_override": "",
+        "skip_layers": "auto",
+        "first_step": 1,
+        "last_step": 0
+      }
+    },
+    {
+      "id": 9,
+      "type": "MAGI2HardwareAdvisor",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        400,
+        900
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "swap",
+          "type": "MAGI2_SWAP",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "ram_gb",
+          "type": "FLOAT",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "vram_cache_gb",
+          "type": "FLOAT",
+          "slot_index": 4,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2HardwareAdvisor"
+      },
+      "widgets_values": [
+        "Fast 6 Steps (DMD2 LoRA)",
+        "Auto (Recommend Best)",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "goal": "Fast 6 Steps (DMD2 LoRA)",
+        "model_choice": "Auto (Recommend Best)",
+        "override_vram_gb": 0,
+        "override_ram_gb": 0,
+        "width": 0,
+        "height": 0,
+        "seconds": 0,
+        "fps": 0,
+        "advisor_panel": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "MAGI2_COND"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      2,
+      "MAGI2_LATENT"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "MAGI2_SAMPLES"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      1,
+      6,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      5,
+      2,
+      6,
+      2,
+      "FLOAT"
+    ],
+    [
+      10,
+      1,
+      0,
+      8,
+      0,
+      "MAGI2_MODEL"
+    ],
+    [
+      11,
+      8,
+      0,
+      4,
+      0,
+      "MAGI2_MODEL"
+    ],
+    [
+      8,
+      6,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.4665073802097333,
+      "offset": [
+        353.55707389492903,
+        221.15211738808404
+      ]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

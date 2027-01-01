@@ -1,0 +1,1011 @@
+{
+  "id": "a3e70ff0-f980-496a-acb9-153632e22043",
+  "revision": 0,
+  "last_node_id": 16,
+  "last_link_id": 18,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MAGI2LoadModel",
+      "pos": [
+        490,
+        60
+      ],
+      "size": [
+        360,
+        350
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2LoadModel"
+      },
+      "widgets_values": [
+        "qtip_2bit_sharded",
+        0,
+        "Auto (Detect GPU)",
+        0,
+        64,
+        1024,
+        true,
+        true,
+        true,
+        "",
+        "Auto",
+        "Auto",
+        false
+      ],
+      "widgets_values_named": {
+        "model": "qtip_2bit_sharded",
+        "ram_gb": 0,
+        "vram_preset": "Auto (Detect GPU)",
+        "vram_cache_gb": 0,
+        "experts_per_batch": 64,
+        "token_chunk": 1024,
+        "prefetch": true,
+        "fast_grouped_mm": true,
+        "direct_io": true,
+        "model_path_override": "",
+        "progressive_experts_dir": "Auto",
+        "progressive_bpw": "Auto",
+        "keep_in_ram": false
+      }
+    },
+    {
+      "id": 2,
+      "type": "MAGI2W4A8TextEncode",
+      "pos": [
+        900,
+        60
+      ],
+      "size": [
+        400,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "shape": 7,
+          "type": "CLIP",
+          "link": null
+        },
+        {
+          "name": "references",
+          "shape": 7,
+          "type": "MAGI2_REF_SPEC",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cond",
+          "type": "MAGI2_COND",
+          "slot_index": 0,
+          "links": [
+            2,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8TextEncode"
+      },
+      "widgets_values": [
+        "auto",
+        "The adult woman from @Image1 is sitting at a small marble table inside an elegant vintage Parisian café on a sunny morning. Preserve her recognizable facial identity, facial proportions, hairstyle and natural skin texture throughout the entire sequence.\n\nShe wears an elegant white silk blouse. Warm morning sunlight streams through large windows. A freshly baked croissant and a small porcelain plate sit on the table. She holds a white porcelain coffee cup in her left hand. Her right hand is free.\n\nA cinematic action-comedy sequence with an unexpected burst of extremely fast movement.\n\n0–1 second: She sits comfortably, looking relaxed and slightly sleepy, slowly lifting her coffee cup toward her lips.\n\n1–2 seconds: Suddenly, a bright orange fruit flies into the frame at high speed from screen left toward screen right at the height of her face. Her eyes instantly track the incoming orange. She reacts explosively, ducking her head and leaning sideways as the orange narrowly misses her face. Her hair whips through the air from the sudden acceleration.\n\n2–3 seconds: In one fluid lightning-fast motion, her right arm shoots upward and catches the flying orange just beyond her shoulder. Her fingers close firmly around the fruit, absorbing its momentum. The orange comes to a complete stop in her hand.\n\n3–4 seconds: She straightens her upper body. Her hair continues swinging briefly before settling naturally. The coffee inside the cup ripples slightly without spilling. She glances at the orange in her right hand with a completely calm expression.\n\n4–5 seconds: She raises one eyebrow, gives the person off-camera an unimpressed look, and casually takes a sip of coffee with her left hand, still holding the orange in her right hand.\n\nReal-time action, explosive acceleration, rapid reflexes, realistic momentum and inertia, precise hand-object interaction, natural motion blur, physically believable hair movement.\n\nA single uninterrupted medium shot from the front, eye-level camera, 35mm cinematic lens. Keep her entire upper body, both hands and the trajectory of the orange clearly visible. Stable camera, no cuts, no slow motion, no speed ramping.\n\nWarm cinematic color grading, realistic live-action photography, subtle film grain, sophisticated French café atmosphere.\n\nAudio: Quiet café ambience, distant conversations, a sharp rushing whoosh as the orange flies past, a distinct soft impact sound when she catches it, followed by a delicate porcelain clink and a quiet sip of coffee. No dialogue, no background music.",
+        ""
+      ],
+      "widgets_values_named": {
+        "text_encoder": "auto",
+        "prompt": "The adult woman from @Image1 is sitting at a small marble table inside an elegant vintage Parisian café on a sunny morning. Preserve her recognizable facial identity, facial proportions, hairstyle and natural skin texture throughout the entire sequence.\n\nShe wears an elegant white silk blouse. Warm morning sunlight streams through large windows. A freshly baked croissant and a small porcelain plate sit on the table. She holds a white porcelain coffee cup in her left hand. Her right hand is free.\n\nA cinematic action-comedy sequence with an unexpected burst of extremely fast movement.\n\n0–1 second: She sits comfortably, looking relaxed and slightly sleepy, slowly lifting her coffee cup toward her lips.\n\n1–2 seconds: Suddenly, a bright orange fruit flies into the frame at high speed from screen left toward screen right at the height of her face. Her eyes instantly track the incoming orange. She reacts explosively, ducking her head and leaning sideways as the orange narrowly misses her face. Her hair whips through the air from the sudden acceleration.\n\n2–3 seconds: In one fluid lightning-fast motion, her right arm shoots upward and catches the flying orange just beyond her shoulder. Her fingers close firmly around the fruit, absorbing its momentum. The orange comes to a complete stop in her hand.\n\n3–4 seconds: She straightens her upper body. Her hair continues swinging briefly before settling naturally. The coffee inside the cup ripples slightly without spilling. She glances at the orange in her right hand with a completely calm expression.\n\n4–5 seconds: She raises one eyebrow, gives the person off-camera an unimpressed look, and casually takes a sip of coffee with her left hand, still holding the orange in her right hand.\n\nReal-time action, explosive acceleration, rapid reflexes, realistic momentum and inertia, precise hand-object interaction, natural motion blur, physically believable hair movement.\n\nA single uninterrupted medium shot from the front, eye-level camera, 35mm cinematic lens. Keep her entire upper body, both hands and the trajectory of the orange clearly visible. Stable camera, no cuts, no slow motion, no speed ramping.\n\nWarm cinematic color grading, realistic live-action photography, subtle film grain, sophisticated French café atmosphere.\n\nAudio: Quiet café ambience, distant conversations, a sharp rushing whoosh as the orange flies past, a distinct soft impact sound when she catches it, followed by a delicate porcelain clink and a quiet sip of coffee. No dialogue, no background music.",
+        "tokenizer_dir": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "MAGI2Sampler",
+      "pos": [
+        1350,
+        60
+      ],
+      "size": [
+        420,
+        824
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "link": 11
+        },
+        {
+          "name": "positive",
+          "type": "MAGI2_COND",
+          "link": 2
+        },
+        {
+          "name": "latent_image",
+          "type": "MAGI2_LATENT",
+          "link": 18
+        },
+        {
+          "name": "sampler",
+          "shape": 7,
+          "type": "SAMPLER",
+          "link": null
+        },
+        {
+          "name": "sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        },
+        {
+          "name": "ref_latents",
+          "shape": 7,
+          "type": "MAGI2_REF_LATENTS",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Sampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        6,
+        "unipc2_bh2_logsnr",
+        "magi2_shifted",
+        "Exact",
+        true,
+        8,
+        7,
+        3,
+        "Sol Sparse",
+        30,
+        0,
+        false,
+        "SageAttention",
+        "Off",
+        false,
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 6,
+        "sampler_name": "unipc2_bh2_logsnr",
+        "scheduler": "magi2_shifted",
+        "speed_mode": "Exact",
+        "live_metrics": true,
+        "top_k": 8,
+        "video_shift": 7,
+        "audio_shift": 3,
+        "attention_backend": "Sol Sparse",
+        "spark_keep_percent": 30,
+        "preview_step": 0,
+        "save_resume_checkpoint": false,
+        "spark_warmup": "SageAttention",
+        "grow": "Off",
+        "show_simulations": false,
+        "magi2_monitor": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "MAGI2Decode",
+      "pos": [
+        2260,
+        60
+      ],
+      "size": [
+        320,
+        230
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "slot_index": 2,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Decode"
+      },
+      "widgets_values": [
+        "auto",
+        "auto",
+        -1,
+        "",
+        0
+      ],
+      "widgets_values_named": {
+        "video_decoder": "auto",
+        "audio_decoder": "auto",
+        "tile_size": -1,
+        "audio_stats_override": "",
+        "clip_index": 0
+      }
+    },
+    {
+      "id": 6,
+      "type": "CreateVideo",
+      "pos": [
+        2260,
+        350
+      ],
+      "size": [
+        320,
+        180
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 6
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        25,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 25,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SaveVideo",
+      "pos": [
+        2260,
+        580
+      ],
+      "size": [
+        320,
+        330
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/MAGI-2/t2v_refiner",
+        "mp4",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MAGI-2/t2v_refiner",
+        "format": "mp4",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 8,
+      "type": "MAGI2W4A8LoadLoRA",
+      "pos": [
+        490,
+        470
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MAGI2_MODEL",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8LoadLoRA"
+      },
+      "widgets_values": [
+        "magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+        1,
+        "",
+        "auto",
+        1,
+        0
+      ],
+      "widgets_values_named": {
+        "lora": "magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+        "strength": 1,
+        "lora_path_override": "",
+        "skip_layers": "auto",
+        "first_step": 1,
+        "last_step": 0
+      }
+    },
+    {
+      "id": 9,
+      "type": "MAGI2HardwareAdvisor",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        400,
+        900
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "swap",
+          "type": "MAGI2_SWAP",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "ram_gb",
+          "type": "FLOAT",
+          "slot_index": 3,
+          "links": null
+        },
+        {
+          "name": "vram_cache_gb",
+          "type": "FLOAT",
+          "slot_index": 4,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2HardwareAdvisor"
+      },
+      "widgets_values": [
+        "Fast 6 Steps (DMD2 LoRA)",
+        "Auto (Recommend Best)",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "goal": "Fast 6 Steps (DMD2 LoRA)",
+        "model_choice": "Auto (Recommend Best)",
+        "override_vram_gb": 0,
+        "override_ram_gb": 0,
+        "width": 0,
+        "height": 0,
+        "seconds": 0,
+        "fps": 0,
+        "advisor_panel": ""
+      }
+    },
+    {
+      "id": 10,
+      "type": "MAGI2Refiner",
+      "pos": [
+        1820,
+        60
+      ],
+      "size": [
+        390,
+        280
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "link": 4
+        },
+        {
+          "name": "positive",
+          "type": "MAGI2_COND",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "MAGI2_SAMPLES",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2Refiner"
+      },
+      "widgets_values": [
+        "magi2_refiner/magi2_refiner_int8_convrot.safetensors",
+        "magi2_refiner_distill_1step_lora.safetensors",
+        "Trained size (about 2.1x)",
+        0,
+        "fixed",
+        220,
+        "Plain prompt"
+      ],
+      "widgets_values_named": {
+        "refiner": "magi2_refiner/magi2_refiner_int8_convrot.safetensors",
+        "one_step_lora": "magi2_refiner_distill_1step_lora.safetensors",
+        "size": "Trained size (about 2.1x)",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "noise": 220,
+        "text": "Plain prompt"
+      }
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "pos": [
+        1820,
+        400
+      ],
+      "size": [
+        390,
+        430
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "MAGI-2 · Refiner downloads",
+      "properties": {},
+      "widgets_values": [
+        "**1. Download one Refiner** from [our Hugging Face folder](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/magi2_refiner):\n\n- [INT8](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_int8_convrot.safetensors?download=true) (7.0 GB): half the size, almost the same picture\n- [BF16](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_bf16.safetensors?download=true) (13.5 GB): the original precision\n\nSave it in `ComfyUI/models/diffusion_models/magi2_refiner/`\n\n**2. Download the one-step LoRA**, [magi2_refiner_distill_1step_lora.safetensors](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/loras/magi2_refiner_distill_1step_lora.safetensors?download=true) (1.18 GB, made by gc558). Both versions need it. Save it in `ComfyUI/models/loras/`\n\n**3. Refresh the model list** or restart ComfyUI. Select both files in the node above. Start with a 12.5 fps clip. The Refiner outputs 25 fps."
+      ],
+      "widgets_values_named": {
+        "text": "**1. Download one Refiner** from [our Hugging Face folder](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main/magi2_refiner):\n\n- [INT8](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_int8_convrot.safetensors?download=true) (7.0 GB): half the size, almost the same picture\n- [BF16](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/magi2_refiner/magi2_refiner_bf16.safetensors?download=true) (13.5 GB): the original precision\n\nSave it in `ComfyUI/models/diffusion_models/magi2_refiner/`\n\n**2. Download the one-step LoRA**, [magi2_refiner_distill_1step_lora.safetensors](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/loras/magi2_refiner_distill_1step_lora.safetensors?download=true) (1.18 GB, made by gc558). Both versions need it. Save it in `ComfyUI/models/loras/`\n\n**3. Refresh the model list** or restart ComfyUI. Select both files in the node above. Start with a 12.5 fps clip. The Refiner outputs 25 fps."
+      },
+      "color": "#234",
+      "bgcolor": "#345"
+    },
+    {
+      "id": 13,
+      "type": "MAGI2W4A8ReferenceMedia",
+      "pos": [
+        890,
+        890
+      ],
+      "size": [
+        400,
+        290
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prev_refs",
+          "shape": 7,
+          "type": "MAGI2_REF_SPEC",
+          "link": null
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "image_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "references",
+          "type": "MAGI2_REF_SPEC",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "MAGI-2 · Reference Media (ref_1)",
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8ReferenceMedia"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "image_path": "",
+        "video_path": "",
+        "audio_path": "",
+        "include_video_audio": true
+      },
+      "color": "#2c3f2f",
+      "bgcolor": "#1e2c21"
+    },
+    {
+      "id": 14,
+      "type": "MAGI2W4A8EncodeReferences",
+      "pos": [
+        890,
+        1250
+      ],
+      "size": [
+        400,
+        140
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "references",
+          "type": "MAGI2_REF_SPEC",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ref_latents",
+          "type": "MAGI2_REF_LATENTS",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2W4A8EncodeReferences"
+      },
+      "widgets_values": [
+        "Wan2.2_VAE.pth",
+        "ear_vae",
+        ""
+      ],
+      "widgets_values_named": {
+        "vae": "Wan2.2_VAE.pth",
+        "audio_decoder": "ear_vae",
+        "audio_stats_override": ""
+      },
+      "color": "#2c3f2f",
+      "bgcolor": "#1e2c21"
+    },
+    {
+      "id": 15,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        450
+      ],
+      "size": [
+        400,
+        320
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "HZ5pM8nbwAADjgJ.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "HZ5pM8nbwAADjgJ.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 16,
+      "type": "MAGI2EmptyLatent",
+      "pos": [
+        490,
+        700
+      ],
+      "size": [
+        360,
+        250
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "guide_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "MAGI2_LATENT",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "magi-2-comfyui",
+        "ver": "9ee399168f6ca5f6255ea7204f01510cd13c30db",
+        "Node name for S&R": "MAGI2EmptyLatent"
+      },
+      "widgets_values": [
+        640,
+        352,
+        5,
+        12.5,
+        1,
+        "auto"
+      ],
+      "widgets_values_named": {
+        "width": 640,
+        "height": 352,
+        "seconds": 5,
+        "fps": 12.5,
+        "batch_size": 1,
+        "vae_name": "auto"
+      }
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "MAGI2_COND"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      1,
+      6,
+      1,
+      "AUDIO"
+    ],
+    [
+      7,
+      5,
+      2,
+      6,
+      2,
+      "FLOAT"
+    ],
+    [
+      10,
+      1,
+      0,
+      8,
+      0,
+      "MAGI2_MODEL"
+    ],
+    [
+      11,
+      8,
+      0,
+      4,
+      0,
+      "MAGI2_MODEL"
+    ],
+    [
+      4,
+      4,
+      0,
+      10,
+      0,
+      "MAGI2_SAMPLES"
+    ],
+    [
+      12,
+      2,
+      0,
+      10,
+      1,
+      "MAGI2_COND"
+    ],
+    [
+      13,
+      10,
+      0,
+      5,
+      0,
+      "MAGI2_SAMPLES"
+    ],
+    [
+      15,
+      15,
+      0,
+      13,
+      1,
+      "IMAGE"
+    ],
+    [
+      16,
+      13,
+      0,
+      14,
+      0,
+      "MAGI2_REF_SPEC"
+    ],
+    [
+      17,
+      14,
+      0,
+      4,
+      5,
+      "MAGI2_REF_LATENTS"
+    ],
+    [
+      18,
+      16,
+      0,
+      4,
+      2,
+      "MAGI2_LATENT"
+    ],
+    [
+      8,
+      6,
+      0,
+      7,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.3186308177103567,
+      "offset": [
+        759.3530397686935,
+        488.6249290150158
+      ]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}
